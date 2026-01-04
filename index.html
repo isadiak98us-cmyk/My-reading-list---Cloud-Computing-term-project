@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reading List - Virtual Library</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="auth-section">
+        <div class="auth-container">
+            <div class="library-header">
+                <h1>Virtual Library</h1>
+                <p class="tagline">Your Personal Reading Collection</p>
+            </div>
+            
+            <div id="login-form" class="auth-box">
+                <h2>Member Login</h2>
+                <div class="form-group">
+                    <label>Email Address:</label>
+                    <input type="email" id="login-email" placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Password:</label>
+                    <input type="password" id="login-password" placeholder="Enter password">
+                </div>
+                <button onclick="login()" class="btn-primary">Enter Library</button>
+                <p class="link-text">New member? <a href="#" onclick="showSignup()">Register Here</a></p>
+            </div>
+            
+            <div id="signup-form" class="auth-box" style="display:none;">
+                <h2>New Member Registration</h2>
+                <div class="form-group">
+                    <label>Email Address:</label>
+                    <input type="email" id="signup-email" placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Password:</label>
+                    <input type="password" id="signup-password" placeholder="Min. 8 characters">
+                </div>
+                <button onclick="signup()" class="btn-primary">Create Account</button>
+                <p class="link-text">Already a member? <a href="#" onclick="showLogin()">Login Here</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <div id="app-section" style="display:none;">
+        <div class="app-container">
+            <header class="app-header">
+                <div class="header-content">
+                    <h1>📚 My Reading List</h1>
+                    <button onclick="logout()" class="btn-logout">Logout</button>
+                </div>
+                <div class="header-subtitle">
+                    <marquee>Welcome to your personal library! Track your reading journey...</marquee>
+                </div>
+            </header>
+            
+            <div class="main-content">
+                <div class="add-book-section">
+                    <h2>+ Add New Book</h2>
+                    <div class="book-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Book Title:</label>
+                                <input type="text" id="note-title" placeholder="Enter book title">
+                            </div>
+                            <div class="form-group">
+                                <label>Author:</label>
+                                <input type="text" id="book-author" placeholder="Author name">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Status:</label>
+                                <select id="book-status">
+                                    <option value="📖 To Read">📖 To Read</option>
+                                    <option value="📚 Reading">📚 Reading</option>
+                                    <option value="✅ Finished">✅ Finished</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Rating:</label>
+                                <select id="book-rating">
+                                    <option value="">Not rated yet</option>
+                                    <option value="⭐">⭐ (1/5)</option>
+                                    <option value="⭐⭐">⭐⭐ (2/5)</option>
+                                    <option value="⭐⭐⭐">⭐⭐⭐ (3/5)</option>
+                                    <option value="⭐⭐⭐⭐">⭐⭐⭐⭐ (4/5)</option>
+                                    <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐ (5/5)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Notes / Review:</label>
+                            <textarea id="note-content" placeholder="Your thoughts about this book..." rows="3"></textarea>
+                        </div>
+                        <button onclick="createNote()" class="btn-add">Add to Library</button>
+                    </div>
+                </div>
+                
+                <div class="books-section">
+                    <h2>My Collection</h2>
+                    <div class="filter-bar">
+                        <button onclick="filterBooks('all')" class="filter-btn active" data-filter="all">All Books</button>
+                        <button onclick="filterBooks('📖 To Read')" class="filter-btn" data-filter="📖 To Read">To Read</button>
+                        <button onclick="filterBooks('📚 Reading')" class="filter-btn" data-filter="📚 Reading">Reading</button>
+                        <button onclick="filterBooks('✅ Finished')" class="filter-btn" data-filter="✅ Finished">Finished</button>
+                    </div>
+                    <div id="notes-container"></div>
+                </div>
+            </div>
+            
+            <footer class="app-footer">
+                <p>© 2026 Virtual Library System | Happy Reading! 📖</p>
+            </footer>
+        </div>
+    </div>
+    
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditModal()">&times;</span>
+            <h2>Edit Book Entry</h2>
+            <div class="form-group">
+                <label>Book Title:</label>
+                <input type="text" id="edit-title" placeholder="Book title">
+            </div>
+            <div class="form-group">
+                <label>Author:</label>
+                <input type="text" id="edit-author" placeholder="Author name">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Status:</label>
+                    <select id="edit-status">
+                        <option value="📖 To Read">📖 To Read</option>
+                        <option value="📚 Reading">📚 Reading</option>
+                        <option value="✅ Finished">✅ Finished</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Rating:</label>
+                    <select id="edit-rating">
+                        <option value="">Not rated yet</option>
+                        <option value="⭐">⭐ (1/5)</option>
+                        <option value="⭐⭐">⭐⭐ (2/5)</option>
+                        <option value="⭐⭐⭐">⭐⭐⭐ (3/5)</option>
+                        <option value="⭐⭐⭐⭐">⭐⭐⭐⭐ (4/5)</option>
+                        <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐ (5/5)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Notes / Review:</label>
+                <textarea id="edit-content" placeholder="Your thoughts..." rows="4"></textarea>
+            </div>
+            <button onclick="saveEdit()" class="btn-primary">Save Changes</button>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js@6.3.6/dist/amazon-cognito-identity.min.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
